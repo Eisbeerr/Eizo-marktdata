@@ -1,0 +1,39 @@
+# Eén Yahoo Finance-symbool per regel. Alles na # is commentaar.
+# Portefeuille
+VUSA.L      # Vanguard S&P 500 (Londen, GBP)
+V           # Visa
+NEE         # NextEra Energy
+# Crypto
+BTC-USD
+ETH-USD
+# Valuta
+EURUSD=X
+GBPUSD=X
+GBPEUR=X
+# Macro
+^GSPC       # S&P 500
+^VIX
+^TNX        # 10-jaars rente VS (x10)
+SPY
+XLY
+XLP
+XLI
+HYG
+CL=F        # WTI-olie
+DX-Y.NYB    # Dollarindex
+# Watchlist
+ASML.AS
+UBER
+ABI.BR
+AVGO
+WDC
+VRT
+AAOI
+NKE
+BE
+INTC
+NFLX
+GOOGL
+NVDA
+ANET
+MU

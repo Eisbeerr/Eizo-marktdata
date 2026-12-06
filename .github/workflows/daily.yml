@@ -1,0 +1,38 @@
+name: Dagelijkse marktdata
+
+on:
+  schedule:
+    - cron: "17 5 * * *"   # 05:17 UTC = 06:17 Brussel (winter), 07:17 (zomer)
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: "On-chain historie ophalen (eenmalig, max 4 jaar)"
+        type: choice
+        options: ["false", "true"]
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installeren
+        run: pip install -r requirements.txt
+      - name: Data ophalen
+        env:
+          BACKFILL: ${{ github.event.inputs.backfill || 'false' }}
+        run: python fetch_data.py
+      - name: Opslaan in de repository
+        run: |
+          git config user.name "marktdata-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Marktdata $(date -u +%F)"
+          git push

@@ -1,5 +1,5 @@
 {
-  "run_utc": "2026-12-06 21:50 UTC",
+  "run_utc": "2026-12-07 17:02 UTC",
   "prices_ok": [
     "VUSA.L",
     "V",
@@ -37,18 +37,14 @@
   ],
   "prices_failed": {},
   "onchain_ok": [
-    "realized-price (historie)",
-    "mvrv (historie)",
-    "puell-multiple (historie)",
     "realized-price",
     "mvrv",
     "mvrv-zscore",
     "puell-multiple",
     "realized-cap",
     "market-cap",
-    "supply-current"
+    "supply-current",
+    "thermo-cap"
   ],
-  "onchain_failed": {
-    "thermo-cap": "429 Client Error:  for url: https://bitcoin-data.com/v1/thermo-cap/last"
-  }
+  "onchain_failed": {}
 }
